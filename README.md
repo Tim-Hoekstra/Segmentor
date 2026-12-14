@@ -29,14 +29,30 @@ round-trip times.
 
 ## Download
 
-Pre-built Linux (x86-64) binaries are attached to the
+Pre-built binaries are attached to the
 [Releases](https://github.com/Tim-Hoekstra/Segmentor/releases) page:
 
+| Asset | Platform | Status |
+| --- | --- | --- |
+| `segmentor` | Linux x86-64 (static, no dependencies) | Stable |
+| `segmentor-beta-windows.exe` | Windows x86-64 | **Beta** — built on CI, not yet tested |
+| `segmentor-beta-macos` | macOS x86-64 | **Beta** — built on CI, not yet tested |
+
 ```sh
+# Linux
 curl -LO https://github.com/Tim-Hoekstra/Segmentor/releases/download/v0.1/segmentor
 chmod +x segmentor
 ./segmentor --help
 ```
+
+On Windows, download `segmentor-beta-windows.exe` and run it from `cmd` or
+PowerShell. On macOS, `chmod +x segmentor-beta-macos` first (Gatekeeper may
+ask you to confirm the unsigned binary in System Settings → Privacy &
+Security).
+
+The Windows and macOS builds are produced by the
+[release workflow](.github/workflows/release.yml) and may have rough edges —
+please open an issue if something does not work.
 
 ## Build from source
 
@@ -58,9 +74,9 @@ cargo test
 ### Install to `/usr/local/bin` (or anywhere on your `PATH`)
 
 ```sh
-sudo install -m 0755 segmentor/target/release/segmentor /usr/local/bin/segmentor
+sudo install -m 0755 target/release/segmentor /usr/local/bin/segmentor
 # or, for the current user only:
-install -Dm 0755 segmentor/target/release/segmentor ~/.local/bin/segmentor
+install -Dm 0755 target/release/segmentor ~/.local/bin/segmentor
 ```
 
 Then verify with `segmentor --help`.
