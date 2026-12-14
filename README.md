@@ -86,7 +86,7 @@ segmentor --hosts <hosts.txt> [--subnets <subnets.txt>] [options]
 | `--retries <N>` | Re-probe no-response ports with an escalating timeout (0–10) | `3` |
 | `--passes <N>` | Run the whole scan N times and report the union of reachable ports (1–20) | `1` |
 | `--pass-delay <DUR>` | Wait between passes (`30s`, `2m`) to sample the network over time | `0` |
-| `--safe` | In auto mode, un-benchmarkable subnets use the slowest subnet’s timeout | off |
+| `--safe` | In auto mode, subnets that couldn’t be calibrated fall back to the slowest measured subnet’s timeout instead of the global average | off |
 | `--random` | Scan each host’s ports in random order | off |
 | `--benchmark` | Sample RTT per subnet, print recommended timeouts, and exit | off |
 | `--benchmark-samples <N>` | Max `ip:port` pairs to probe when calibrating | `600` |
@@ -97,6 +97,27 @@ A run prints a source-IP → subnet → host → open-ports report, writes a CSV
 the columns `source_ip,subnet,host,port` (the `subnet` column is omitted when no
 subnet list was given), and optionally a JSON report with a summary block and
 one entry per reachable host.
+
+### `auto` timeouts and `--safe`
+
+Calibration is automatic: with the default `--timeout auto`, Segmentor samples
+up to 4 hosts per subnet (capped by `--benchmark-samples`, 600 by default)
+before scanning, and gives each subnet its own fast first-attempt timeout and
+backoff cap. `--benchmark` only prints that plan and exits without scanning.
+
+A subnet is *conclusive* when at least 3 of its sampled probes answered. The
+rest — a subnet with very few targets, or one where every probe was filtered —
+cannot be calibrated, so they need a fallback:
+
+- **Default:** the **global average** timeout, computed from every answered
+  probe across all subnets.
+- **`--safe`:** the **slowest conclusive subnet’s** timeout (the largest base
+  and cap). Slower, but biased toward completeness: a genuinely slow subnet
+  that could not be sampled keeps its open ports visible instead of timing out.
+
+Subnets that calibrated themselves always use their own measured values; `--safe`
+only changes the fallback for the unmeasurable ones. If no subnet is conclusive,
+both modes use the same conservative defaults (base 500 ms, cap 2000 ms).
 
 ### Input files
 
@@ -175,8 +196,8 @@ segmentor --hosts hosts.txt --concurrency 10 --rate 25 --random
 2. In `auto` mode, a balanced sample of target addresses is probed first to
    measure RTT per subnet. The median sets the fast first-attempt timeout
    (clamped 150–500 ms) and the slowest sample sets the backoff cap
-   (clamped 2–5 s). Subnets without enough samples fall back to the global
-   average, or to the slowest measured subnet with `--safe`.
+   (clamped 2–5 s). Subnets without enough answered samples fall back to the
+   global average, or to the slowest measured subnet with `--safe`.
 3. Each port gets one initial attempt. Ports that answer (open or RST-closed)
    are settled immediately; only silent ports are retried up to `--retries`
    times with a timeout that grows toward `--max-timeout`.
