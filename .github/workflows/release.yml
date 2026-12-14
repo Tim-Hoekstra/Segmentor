@@ -14,7 +14,7 @@ permissions:
 
 jobs:
   build:
-    name: build ${{ matrix.target }}
+    name: build ${{ matrix.archive }}
     runs-on: ${{ matrix.os }}
     strategy:
       fail-fast: false
@@ -22,13 +22,16 @@ jobs:
         include:
           - target: x86_64-unknown-linux-musl
             os: ubuntu-latest
-            asset: segmentor
+            binary: segmentor-linux
+            archive: segmentor-linux
           - target: x86_64-pc-windows-gnu
             os: ubuntu-latest
-            asset: segmentor-beta-windows.exe
+            binary: segmentor-beta-windows.exe
+            archive: segmentor-beta-windows
           - target: x86_64-apple-darwin
             os: macos-latest
-            asset: segmentor-beta-macos
+            binary: segmentor-beta-macos
+            archive: segmentor-beta-macos
     steps:
       - uses: actions/checkout@v4
       - uses: dtolnay/rust-toolchain@stable
@@ -43,16 +46,32 @@ jobs:
             export RUSTFLAGS="-C target-feature=+crt-static"
           fi
           cargo build --release --locked --target ${{ matrix.target }}
-          mkdir -p dist
+          mkdir -p dist/stage
           if [ -f "target/${{ matrix.target }}/release/segmentor.exe" ]; then
-            cp "target/${{ matrix.target }}/release/segmentor.exe" "dist/${{ matrix.asset }}"
+            cp "target/${{ matrix.target }}/release/segmentor.exe" "dist/stage/${{ matrix.binary }}"
           else
-            cp "target/${{ matrix.target }}/release/segmentor" "dist/${{ matrix.asset }}"
+            cp "target/${{ matrix.target }}/release/segmentor" "dist/stage/${{ matrix.binary }}"
+            chmod +x "dist/stage/${{ matrix.binary }}"
           fi
+      - name: Package (tar.gz + zip)
+        run: |
+          cd dist/stage
+          tar -czf "../${{ matrix.archive }}.tar.gz" "${{ matrix.binary }}"
+          if command -v zip >/dev/null 2>&1; then
+            zip -q "../${{ matrix.archive }}.zip" "${{ matrix.binary }}"
+          else
+            python3 -m zipfile -c "../${{ matrix.archive }}.zip" "${{ matrix.binary }}"
+          fi
+          cd ..
+          rm -rf stage
+          sha256sum "${{ matrix.archive }}.tar.gz" "${{ matrix.archive }}.zip" > SHA256SUMS.txt 2>/dev/null ||             shasum -a 256 "${{ matrix.archive }}.tar.gz" "${{ matrix.archive }}.zip" > SHA256SUMS.txt
       - uses: actions/upload-artifact@v4
         with:
-          name: ${{ matrix.asset }}
-          path: dist/${{ matrix.asset }}
+          name: ${{ matrix.archive }}
+          path: |
+            dist/${{ matrix.archive }}.tar.gz
+            dist/${{ matrix.archive }}.zip
+            dist/SHA256SUMS.txt
 
   release:
     needs: build

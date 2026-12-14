@@ -29,26 +29,28 @@ round-trip times.
 
 ## Download
 
-Pre-built binaries are attached to the
-[Releases](https://github.com/Tim-Hoekstra/Segmentor/releases) page:
+Pre-built archives are attached to the
+[Releases](https://github.com/Tim-Hoekstra/Segmentor/releases) page. Each
+platform gets a `.tar.gz` and a `.zip`:
 
-| Asset | Platform | Status |
-| --- | --- | --- |
-| `segmentor` | Linux x86-64 (static, no dependencies) | Stable |
-| `segmentor-beta-windows.exe` | Windows x86-64 | **Beta** — built on CI, not yet tested |
-| `segmentor-beta-macos` | macOS x86-64 | **Beta** — built on CI, not yet tested |
+| Platform | Archive | Binary inside | Status |
+| --- | --- | --- | --- |
+| Linux x86-64 | `segmentor-linux.{tar.gz,zip}` | `segmentor-linux` (static, no dependencies) | Stable |
+| Windows x86-64 | `segmentor-beta-windows.{tar.gz,zip}` | `segmentor-beta-windows.exe` | **Beta** — built on CI, not yet tested |
+| macOS x86-64 | `segmentor-beta-macos.{tar.gz,zip}` | `segmentor-beta-macos` | **Beta** — built on CI, not yet tested |
 
 ```sh
 # Linux
-curl -LO https://github.com/Tim-Hoekstra/Segmentor/releases/download/v0.1/segmentor
-chmod +x segmentor
-./segmentor --help
+curl -LO https://github.com/Tim-Hoekstra/Segmentor/releases/download/v0.1/segmentor-linux.tar.gz
+tar -xzf segmentor-linux.tar.gz
+./segmentor-linux --help
 ```
 
-On Windows, download `segmentor-beta-windows.exe` and run it from `cmd` or
-PowerShell. On macOS, `chmod +x segmentor-beta-macos` first (Gatekeeper may
-ask you to confirm the unsigned binary in System Settings → Privacy &
-Security).
+On Windows, unpack `segmentor-beta-windows.zip` and run
+`segmentor-beta-windows.exe` from `cmd` or PowerShell. On macOS, unpack
+`segmentor-beta-macos.tar.gz` and `chmod +x segmentor-beta-macos` first
+(Gatekeeper may ask you to confirm the unsigned binary in System Settings →
+Privacy & Security).
 
 The Windows and macOS builds are produced by the
 [release workflow](.github/workflows/release.yml) and may have rough edges —
