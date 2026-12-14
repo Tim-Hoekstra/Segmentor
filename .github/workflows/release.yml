@@ -29,7 +29,7 @@ jobs:
             binary: segmentor-beta-windows.exe
             archive: segmentor-beta-windows
           - target: x86_64-apple-darwin
-            os: macos-13
+            os: macos-latest
             binary: segmentor-beta-macos-x86_64
             archive: segmentor-beta-macos-x86_64
           - target: aarch64-apple-darwin
