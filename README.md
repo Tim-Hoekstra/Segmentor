@@ -4,9 +4,7 @@
 segmentation. Point it at a list of `ip:port` targets, give it (optionally) the
 subnets you expect them to live in, and it reports which of those ports are
 actually reachable — grouped by the source IP your machine egressed from and by
-the subnet the target belongs to. That makes it easy to spot a firewall rule
-that is too open, a flat network that should not be flat, or a DMZ host that can
-reach the corporate servers.
+the subnet the target belongs to.
 
 Under the hood it is a single Rust binary (`segmentor`) that opens real TCP
 connections (no raw sockets, no root required), rate-limits per host, retries
