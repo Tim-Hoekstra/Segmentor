@@ -1,0 +1,19 @@
+[package]
+name = "segmentor"
+version = "0.1.0"
+edition = "2021"
+description = "Network segmentation validation scanner (TCP connect)"
+
+[[bin]]
+name = "segmentor"
+path = "src/main.rs"
+
+[dependencies]
+tokio = { version = "1", features = ["rt-multi-thread", "net", "time", "sync", "macros"] }
+ipnet = "2"
+governor = "0.6"
+rand = "0.8"
+
+[profile.release]
+opt-level = 3
+lto = true

@@ -1,0 +1,7 @@
+# Build output
+target/
+**/*.rs.bk
+
+# Scan output
+*.csv
+segmentor-report.json

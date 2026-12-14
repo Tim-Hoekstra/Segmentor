@@ -1,0 +1,8 @@
+# Example subnet list for segmentor.
+# One CIDR per line (commas or spaces also work). Blank lines and # comments
+# are ignored. These are RFC 1918 documentation/private ranges - replace them
+# with your own.
+10.20.0.0/24     # corporate users
+10.20.1.0/24     # corporate servers
+10.20.2.0/24     # DMZ
+10.20.3.0/24     # management network
