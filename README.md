@@ -47,7 +47,7 @@ You need a Rust toolchain (1.70 or newer; install via
 
 ```sh
 git clone https://github.com/Tim-Hoekstra/Segmentor.git
-cd Segmentor/segmentor
+cd Segmentor
 cargo build --release
 ```
 
