@@ -58,6 +58,15 @@ The Windows and macOS builds are produced by the
 [release workflow](.github/workflows/release.yml) and may have rough edges —
 please open an issue if something does not work.
 
+`SHA256SUMS.txt` on the release lists the checksums of every archive.
+
+## Security
+
+Found a vulnerability? Please report it privately:
+[GitHub private vulnerability reporting](https://github.com/Tim-Hoekstra/Segmentor/security/advisories/new)
+— see [SECURITY.md](SECURITY.md). Do not open a public issue for security
+problems.
+
 ## Build from source
 
 You need a Rust toolchain (1.70 or newer; install via
