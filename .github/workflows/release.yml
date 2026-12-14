@@ -29,9 +29,13 @@ jobs:
             binary: segmentor-beta-windows.exe
             archive: segmentor-beta-windows
           - target: x86_64-apple-darwin
+            os: macos-13
+            binary: segmentor-beta-macos-x86_64
+            archive: segmentor-beta-macos-x86_64
+          - target: aarch64-apple-darwin
             os: macos-latest
-            binary: segmentor-beta-macos
-            archive: segmentor-beta-macos
+            binary: segmentor-beta-macos-arm64
+            archive: segmentor-beta-macos-arm64
     steps:
       - uses: actions/checkout@v4
       - uses: dtolnay/rust-toolchain@stable

@@ -37,7 +37,8 @@ platform gets a `.tar.gz` and a `.zip`:
 | --- | --- | --- | --- |
 | Linux x86-64 | `segmentor-linux.{tar.gz,zip}` | `segmentor-linux` (static, no dependencies) | Stable |
 | Windows x86-64 | `segmentor-beta-windows.{tar.gz,zip}` | `segmentor-beta-windows.exe` | **Beta** — built on CI, not yet tested |
-| macOS x86-64 | `segmentor-beta-macos.{tar.gz,zip}` | `segmentor-beta-macos` | **Beta** — built on CI, not yet tested |
+| macOS Intel (x86-64) | `segmentor-beta-macos-x86_64.{tar.gz,zip}` | `segmentor-beta-macos-x86_64` | **Beta** — built on CI, not yet tested |
+| macOS Apple Silicon (arm64) | `segmentor-beta-macos-arm64.{tar.gz,zip}` | `segmentor-beta-macos-arm64` | **Beta** — built on CI, not yet tested |
 
 ```sh
 # Linux
@@ -47,8 +48,9 @@ tar -xzf segmentor-linux.tar.gz
 ```
 
 On Windows, unpack `segmentor-beta-windows.zip` and run
-`segmentor-beta-windows.exe` from `cmd` or PowerShell. On macOS, unpack
-`segmentor-beta-macos.tar.gz` and `chmod +x segmentor-beta-macos` first
+`segmentor-beta-windows.exe` from `cmd` or PowerShell. On macOS, pick the
+archive for your Mac — `x86_64` for Intel, `arm64` for Apple Silicon
+(`uname -m` tells you) — unpack it, and `chmod +x` the binary first
 (Gatekeeper may ask you to confirm the unsigned binary in System Settings →
 Privacy & Security).
 
