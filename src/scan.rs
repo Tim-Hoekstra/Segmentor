@@ -231,7 +231,7 @@ async fn scan_host(
     // when a random probe sequence is requested.
     let mut pending: Vec<u16> = ports.into_iter().collect();
     if randomize {
-        pending.shuffle(&mut rand::thread_rng());
+        pending.shuffle(&mut rand::rng());
     }
 
     // Per-host limiter: <= rate_per_host connection attempts per second. Retries
