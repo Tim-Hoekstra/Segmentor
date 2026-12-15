@@ -5,7 +5,7 @@ use std::sync::Arc;
 use std::time::{Duration, Instant};
 
 use ipnet::IpNet;
-use rand::seq::SliceRandom;
+use rand::seq::{IndexedRandom, SliceRandom};
 use tokio::net::TcpStream;
 use tokio::sync::Semaphore;
 use tokio::task::JoinSet;
@@ -220,7 +220,7 @@ fn pick_balanced_sample(
     if max_samples == 0 {
         return out;
     }
-    let mut rng = rand::thread_rng();
+    let mut rng = rand::rng();
 
     // One bucket per subnet, plus a trailing bucket for unmatched hosts.
     let n = subnets.len();
